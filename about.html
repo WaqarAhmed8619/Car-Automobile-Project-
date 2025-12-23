@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Car Dealership</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        /* nav ki css yaha sy hy */
+        .navbar {
+    position: sticky; /* Makes the navbar sticky */
+    top: 0; /* Sticks to the top of the viewport */
+    z-index: 1000; /* Ensures it's above other content */
+}
+
+.navbar-links {
+    display: flex;
+    flex-wrap: wrap; /* Allows links to wrap on smaller screens */
+}
+
+@media (max-width: 768px) {
+    .navbar-links {
+        flex-direction: column; /* Stacks links vertically on small screens */
+        width: 100%; /* Full width */
+    }
+
+    .navbar-links a {
+        padding: 10px; /* Adjust padding for smaller screens */
+        text-align: center; /* Center text */
+    }
+
+    .search-container {
+        width: 100%; /* Full width for search container */
+        margin-top: 10px; /* Margin above */
+    }
+
+    .search-container input {
+        width: calc(100% - 50px); /* Adjust for button width */
+        margin-right: 5px; /* Space between input and button */
+    }
+    
+}
+
+    .navbar {
+        background-color: black;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        transition: background-color 0.5s;
+    }
+
+    .navbar:hover {
+        background-color:black;
+    }
+
+    .navbar-brand {
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .navbar-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar-links a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 15px;
+        position: relative;
+        overflow: hidden;
+        transition: color 0.4s;
+    }
+
+    .navbar-links a::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: red;
+        transition: width 0.4s, left 0.4s;
+    }
+
+    .navbar a:hover {
+        color: red;
+    }
+
+    .navbar-links a:hover::before {
+        width: 100%;
+        left: 0;
+    }
+
+    .dropdown {
+        position: relative;
+    }
+
+    .dropbtn {
+        color: white;
+        border: none;
+        cursor: pointer;
+        padding: 10px 15px;
+        position: relative;
+        overflow: hidden;
+        transition: background-color 0.4s;
+    }
+
+    .dropbtn:hover {
+        background-color: darkred;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: black;
+        min-width: 160px;
+        z-index: 1;
+        transition: opacity 0.3s ease;
+        opacity: 0;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+        opacity: 1;
+    }
+
+    .dropdown-content a {
+        color: white;
+        padding: 10px 15px;
+        text-decoration: none;
+        display: block;
+        transition: background-color 0.4s;
+    }
+
+    .dropdown-content a:hover {
+        background-color: darkred;
+    }
+
+    .search-container {
+        display: flex;
+        align-items: center;
+    }
+
+    .search-container input {
+        padding: 8px;
+        border: none;
+        border-radius: 5px 0 0 5px;
+        transition: border-color 0.3s;
+    }
+
+    .search-container input:focus {
+        outline: none;
+        border: 1px solid red;
+    }
+
+    .search-container button {
+        background-color: red;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 0 5px 5px 0;
+        cursor: pointer;
+        color: white;
+        transition: background-color 0.4s;
+    }
+
+    .search-container button:hover {
+        background-color: darkred;
+    }
+        /* nav ki css yaha tk hy */
+        .acontainer {
+            width: 90%;
+            max-width: 1200px; /* Add a max-width for larger screens */
+            margin: auto;
+            padding: 20px;
+            background-color:wheat;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-top: 50px;
+        }
+        h1, h2, h3 {
+            color: #ec2234;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .asection {
+            margin-bottom: 40px;
+        }
+        .image-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .image-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        ul {
+            list-style-type: square;
+            margin-left: 20px;
+        }
+        .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between; /* Adjusted for better spacing */
+            gap: 20px;
+        }
+        .timeline-item {
+            width: 30%;
+            min-width: 250px; /* Ensure minimum width for smaller screens */
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .timeline-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        .team-section {
+            text-align: center;
+        }
+        .team {
+            display: flex;
+            justify-content: space-between; /* Adjusted for better spacing */
+            flex-wrap: wrap;
+        }
+        .team-member {
+            width: 28%;
+            min-width: 150px; /* Ensure minimum width for smaller screens */
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .team-member img {
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+        }
+        .testimonial-section {
+            background-color: #f9f9f9;
+            padding: 40px;
+            margin-top: 50px;
+            border-radius: 10px;
+        }
+        .testimonial {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .testimonial p {
+            font-style: italic;
+        }
+        .cta {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .cta button {
+            background-color: #ec2234;
+            color: white;
+            padding: 15px 30px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .cta button:hover {
+            background-color: #d02a39;
+        }
+        @media (max-width: 768px) {
+            .acontainer {
+                width: 95%;
+            }
+            .timeline-item {
+                width: 100%;
+            }
+            .team-member {
+                width: 100%;
+            }
+            .cta button {
+                width: 100%;
+                padding: 12px;
+            }
+        }
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 24px; /* Responsive font size */
+            }
+            .cta button {
+                padding: 10px;
+                font-size: 14px; /* Responsive font size for buttons */
+            }
+        }
+        /* footer ki css shuru hy */
+        .containerf {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px; /* Reduced padding for a more compact look */
+    background-color: #222; /* Darker background for contrast */
+    color: white;
+    
+}
+
+
+.section {
+    background-color: #222;
+    flex: 1;
+    margin: 0 10px; /* Equal margin for better spacing */
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #222; /* Border for separation */
+    margin: 0;
+}
+
+
+h2 {
+    color: #ec2234;
+    margin-bottom: 10px; /* Added margin for spacing */
+}
+
+p {
+    margin: 10px 0; /* Standardize paragraph spacing */
+}
+ 
+ul {
+    list-style-type: none; /* Remove bullets */
+    padding: 0; /* Remove padding */
+}
+
+li {
+    margin: 5px 0; /* Space out list items */
+}
+
+input[type="email"],
+input[type="password"],
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+input[type="email"],
+input[type="password"] {
+    background-color: #fff;
+    color: black; /* Text color for inputs */
+}
+
+button {
+    background-color: #ec2234;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #d02a39; /* Slightly darker on hover */
+}
+
+/* Social media icons styling */
+.social-media-links {
+    
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-start; /* Align icons to the left */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.social-media-links a {
+    color: white;
+    margin-right: 15px;
+    font-size: 30px; /* Slightly smaller icons */
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+.social-media-links a:hover {
+    color: #ec2234;
+}
+
+/* Subscribe button styling */
+.subscribe-button {
+    background-color: #ec2234; /* Button color */
+    color: white; /* Text color */
+    padding: 10px; /* Padding */
+    border: none; /* No border */
+    border-radius: 4px; /* Rounded corners */
+    cursor: pointer; /* Pointer on hover */
+    margin-top: 20px; /* Space above the button */
+    width: 100%; /* Full width */
+    transition: background-color 0.3s; /* Transition effect */
+}
+
+.subscribe-button:hover {
+    background-color: #d02a39; /* Darker on hover */
+}
+
+/* Media query for responsiveness */
+@media (max-width: 800px) {
+    .containerf {
+        flex-direction: column;
+        align-items: center; /* Center align items */
+    }
+
+    .section {
+        width: 90%; /* Maintain full width on smaller screens */
+        margin: 10px 0; /* Margin only on top and bottom */
+    }
+}
+        /* footer ki css yhaha tk hy */
+    </style>
+    
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">Luxury</div>
+        <!-- <div class="navbar-toggle" onclick="toggleNavbar()">☰</div> -->
+        <div class="navbar-links">
+            <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <div class="dropdown">
+                 <a href="catalogue.html" class="dropbtn">CATALOGUE</a>
+                <div class="dropdown-content">
+                    <a href="new-arrivals.html">NEW ARRIVALS</a>
+                    <a href="best-sellers.html">BEST SELLERS</a>
+                    <a href="#">SALE ITEMS</a>
+                </div>
+            </div>
+            <a href="#">DEALERS</a>
+            <a href="waranty.html">WARRANTY</a>
+            <a href="finance.html">FINANCE</a>
+            <a href="comparison.html">COMPARISON</a>
+            <a href="contact.html">CONTACT</a>
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </div>
+    </nav>
+
+<!-- nav bar yaha tk hy -->
+    <div class="acontainer">
+        <h1>About Us</h1>
+
+        <div class="asection">
+            <h2>Our Story</h2>
+            <p>
+                Established in [Year], [Dealership Name] has grown from a small family-owned business to one of the largest and most trusted car dealerships in the region. From the beginning, our mission has been to provide our customers with exceptional service, a wide selection of quality vehicles, and a buying experience that is second to none. Over the years, we have earned the trust of thousands of happy customers by consistently delivering on our promises.
+            </p>
+        </div>
+
+        <div class="image-section">
+            <img src="images/about1.avif" alt="Our Dealership History">
+        </div>
+
+        <div class="asection">
+            <h2>Our Mission</h2>
+            <p>
+                Our mission is simple: To help our customers find the perfect vehicle, whether new or pre-owned, that suits their needs and budget. We strive to offer competitive pricing, personalized service, and a no-pressure buying experience. Customer satisfaction is at the heart of everything we do.
+            </p>
+        </div>
+
+        <div class="asection">
+            <h2>Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <img src="images/about2.jpg" alt="First Dealership">
+                    <h3>First Dealership</h3>
+                    <p>In [Year], we opened our first location, a small family-owned dealership.</p>
+                </div>
+                <div class="timeline-item">
+                    <img src="images/about3.jpg" alt="Expansion">
+                    <h3>Expansion</h3>
+                    <p>By [Year], we expanded to multiple locations and grew our customer base significantly.</p>
+                </div>
+                <div class="timeline-item">
+                    <img src="images/about4.jpg" alt="Modern Facilities">
+                    <h3>Modern Facilities</h3>
+                    <p>In [Year], we revamped our facilities to include state-of-the-art showrooms and service centers.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="asection ateam-section">
+            <h2>Meet the Team</h2>
+            <div class="team">
+                <div class="team-member">
+                    <img src="images/aboutteam1.avif" alt="CEO">
+                    <h3>John Doe</h3>
+                    <p>CEO & Founder</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/aboutteam2.webp" alt="Sales Manager">
+                    <h3>Jane Smith</h3>
+                    <p>Sales Manager</p>
+                </div>
+                <div class="team-member">
+                    <img src="images/aboutteam3.jpg" alt="Service Head">
+                    <h3>Robert Brown</h3>
+                    <p>Head of Service</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-section">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonial">
+                <p>"I had an amazing experience buying my car from [Dealership Name]. The team was professional and helpful!"</p>
+                <p>- Sarah L.</p>
+            </div>
+            <div class="testimonial">
+                <p>"Great service and excellent selection of cars. Highly recommended!"</p>
+                <p>- Michael R.</p>
+            </div>
+            <div class="testimonial">
+                <p>"I love my new car! The staff made the whole process smooth and stress-free."</p>
+                <p>- Emily K.</p>
+            </div>
+        </div>
+
+        <div class="cta">
+            <button>Contact Us Today</button>
+        </div>
+    </div>
+    <!-- footer ka code start hy yaha sy -->
+    <footer class="containerf">
+        <div class="section login-section">
+            <h2>LOGIN</h2>
+            <form>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">LOGIN</button>
+            </form>
+            <p>Need help accessing your account?</p>
+        </div>
+    
+        <div class="section help-section">
+            <h2>SUPPORT</h2>
+            <ul>
+                <li>Customer Service</li>
+                <li>Feedback</li>
+                <li>Careers</li>
+                <li>Loyalty Program</li>
+                <li>Events</li>
+                <li>Contact Us</li>
+                <li>Technical Support</li>
+                <li>Help Center</li>
+                <li>User Guides</li>
+                <li>Terms of Service</li>
+            </ul>
+        </div>
+    
+        <div class="section department-section">
+            <h2>DEPARTMENTS</h2>
+            <ul>
+                <li>Home</li>
+                <li>Services</li>
+                <li>Car Comparison</li>
+                <li>Warranty</li>
+                <li>Dealers</li>
+                <li>Finance</li>
+                <li>About Us</li>
+                <li>Catalogue</li>
+                <li>Schemes</li>
+                <li>New Arrival</li>
+            </ul>
+        </div>
+    
+        <div class="section info-section">
+            <h2  style="color: #ec2234;">USEFUL LINKS</h2>
+            <p>Our support team is here to assist you with any questions.</p>
+            <p>For inquiries about offers or services, check our Help & Support section.</p>
+            <p>Stay connected with us on social media for updates on promotions.</p>
+            <p>Join our community today for exclusive deals!</p>
+    
+            <!-- Social Media Links -->
+            <div class="social-media-links">
+                <a href="https://www.facebook.com/login" target="_blank" aria-label="Facebook" class="fab fa-facebook-f"></a>
+                <a href="https://www.instagram.com/accounts/login/" target="_blank" aria-label="Instagram" class="fab fa-instagram"></a>
+                <a href="https://twitter.com/login" target="_blank" aria-label="Twitter" class="fab fa-twitter"></a>
+                <a href="https://www.linkedin.com/login" target="_blank" aria-label="LinkedIn" class="fab fa-linkedin"></a>
+            </div>
+    
+            
+            <button class="subscribe-button">Subscribe to Our Newsletter</button>
+        </div>
+    </footer> 
+</body>
+</html>
+    
+</body>
+</html>

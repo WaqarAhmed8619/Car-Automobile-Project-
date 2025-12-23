@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoWorld - Home</title>
+    <!-- <link rel="stylesheet" href="styles.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style >
+        body{
+            margin: 0;
+        }
+        /* nav bar ki css */
+        .navbar {
+    position: sticky; /* Makes the navbar sticky */
+    top: 0; /* Sticks to the top of the viewport */
+    z-index: 1000; /* Ensures it's above other content */
+}
+
+.navbar-links {
+    display: flex;
+    flex-wrap: wrap; /* Allows links to wrap on smaller screens */
+}
+
+@media (max-width: 768px) {
+    .navbar-links {
+        flex-direction: column; /* Stacks links vertically on small screens */
+        width: 100%; /* Full width */
+    }
+
+    .navbar-links a {
+        padding: 10px; /* Adjust padding for smaller screens */
+        text-align: center; /* Center text */
+    }
+
+    .search-container {
+        width: 100%; /* Full width for search container */
+        margin-top: 10px; /* Margin above */
+    }
+
+    .search-container input {
+        width: calc(100% - 50px); /* Adjust for button width */
+        margin-right: 5px; /* Space between input and button */
+    }
+    
+}
+
+    .navbar {
+        background-color: black;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        transition: background-color 0.5s;
+    }
+
+    .navbar:hover {
+        background-color: black;
+    }
+
+    .navbar-brand {
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .navbar-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar-links a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 15px;
+        position: relative;
+        overflow: hidden;
+        transition: color 0.4s;
+    }
+
+    .navbar-links a::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: red;
+        transition: width 0.4s, left 0.4s;
+    }
+
+    .navbar a:hover {
+        color:red;
+    }
+
+    .navbar-links a:hover::before {
+        width: 100%;
+        left: 0;
+    }
+
+    .dropdown {
+        position: relative;
+    }
+
+    .dropbtn {
+        color: white;
+        border: none;
+        cursor: pointer;
+        padding: 10px 15px;
+        position: relative;
+        overflow: hidden;
+        transition: background-color 0.4s;
+    }
+
+    .dropbtn:hover {
+        background-color: darkred;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: black;
+        min-width: 160px;
+        z-index: 1;
+        transition: opacity 0.3s ease;
+        opacity: 0;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+        opacity: 1;
+    }
+
+    .dropdown-content a {
+        color: white;
+        padding: 10px 15px;
+        text-decoration: none;
+        display: block;
+        transition: background-color 0.4s;
+    }
+
+    .dropdown-content a:hover {
+        background-color: darkred;
+    }
+
+    .search-container {
+        display: flex;
+        align-items: center;
+    }
+
+    .search-container input {
+        padding: 8px;
+        border: none;
+        border-radius: 5px 0 0 5px;
+        transition: border-color 0.3s;
+    }
+
+    .search-container input:focus {
+        outline: none;
+        border: 1px solid red;
+    }
+
+    .search-container button {
+        background-color: red;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 0 5px 5px 0;
+        cursor: pointer;
+        color: white;
+        transition: background-color 0.4s;
+    }
+
+    .search-container button:hover {
+        background-color: darkred;
+    }
+
+/* Dealer Section Styles */
+.check{
+    display: flex;
+    justify-content: center;
+}
+.check{
+    margin: 0;
+    background-size: cover;
+    margin-left: 0;
+    /* box-shadow: 20px 20px 10px gray; */
+    animation: slider 10s linear infinite;
+}
+.btn1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+.btn2 {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #333;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 500px;
+    justify-content: center;
+    align-items: center;
+}
+ .btn2:hover {
+    background: #ec2234; /* Darker button on hover */
+}
+
+@keyframes slider{
+    0%{
+        background-image: url(123.gif);
+    }
+    30%{
+        background-image: url(https://hips.hearstapps.com/hmg-prod/images/rear-wheel-drive-style-proportions-1605543407.gif);
+    }
+    60%{
+        background-image: url(https://www.car-revs-daily.com/wp-content/uploads/2015/02/avalon.gif);
+    }
+    100%{
+        background-image: url(https://static.wixstatic.com/media/8f2779_e9a66e5e7c8849a4af816d25556f76d8~mv2.gif);
+    }
+}
+section {
+    padding: 20px;
+    /* background: #fff; */
+    margin: 20px auto;
+    max-width: 1500px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2 {
+    color: #333;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+.btn:hover {
+    background: #C0392B;
+}
+
+/* Featured Services */
+.featured-services {
+    padding: 40px 20px;
+    
+    color: #000;
+    text-align: center;
+}
+h1{
+    color: #d02a39;
+}
+.service-card {
+    display: inline-block;
+    width: 25%;
+    margin: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    background: wheat;
+}
+
+.service-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+/* Featured Cars */
+.featured-cars {
+    padding: 40px 20px;
+    background: white;
+    text-align: center;
+}
+
+.car-list {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    aspect-ratio: 5/2;
+}
+
+.car-item {
+    background: wheat;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 10px;
+    text-align: center;
+    width: calc(33% - 40px);
+    
+    /* Adjust width based on margin */
+}
+
+.car-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    aspect-ratio: 3/2;
+}
+/* about us */
+.acontainer {
+            width: 710px;
+            height: 710px;
+            max-width: 1200px; /* Add a max-width for larger screens */
+            margin: auto;
+            padding: 20px;
+            background-color:wheat;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-top: 50px;
+        }
+        h1, h2, h3 {
+            color: #ec2234;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .acontainer p{
+        
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .asection {
+            margin-bottom: 40px;
+        }
+        .image-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .image-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        ul {
+            list-style-type: square;
+            margin-left: 20px;
+        }
+        .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between; /* Adjusted for better spacing */
+            gap: 20px;
+        }
+        .timeline-item {
+            width: 30%;
+            min-width: 250px; /* Ensure minimum width for smaller screens */
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .timeline-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        .team-section {
+            text-align: center;
+        }
+        .team {
+            display: flex;
+            justify-content: space-between; /* Adjusted for better spacing */
+            flex-wrap: wrap;
+        }
+        .team-member {
+            width: 28%;
+            min-width: 150px; /* Ensure minimum width for smaller screens */
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .team-member img {
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+        }
+        .testimonial-section {
+            background-color: #f9f9f9;
+            padding: 40px;
+            margin-top: 50px;
+            border-radius: 10px;
+        }
+        .testimonial {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .testimonial p {
+            font-style: italic;
+        }
+        .cta {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .cta button {
+            background-color: #ec2234;
+            color: white;
+            padding: 15px 30px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .cta button:hover {
+            background-color: #d02a39;
+        }
+        @media (max-width: 768px) {
+            .acontainer {
+                width: 95%;
+            }
+            .timeline-item {
+                width: 100%;
+            }
+            .team-member {
+                width: 100%;
+            }
+            .cta button {
+                width: 100%;
+                padding: 12px;
+            }
+        }
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 24px; /* Responsive font size */
+            }
+            .cta button {
+                padding: 10px;
+                font-size: 14px; /* Responsive font size for buttons */
+            }
+        }
+/* Call to Action Styles */
+.cta {
+    text-align: center; /* Center the content */
+    background: #fffdfd; /* Dark background for emphasis */
+    color: #fff; /* White text */
+    padding: 40px 150px; /* Larger padding for CTA */
+    border-radius: 8px; /* Rounded corners */
+}
+
+.cta .btn {
+    background: #333; /* Button color */
+    color: #fff; /* Button text color */
+    padding: 10px 20px; /* Button padding */
+    text-decoration: none; /* Remove underline */
+    border-radius: 5px; /* Rounded corners */
+    transition: background 0.3s; /* Smooth background transition */
+}
+
+.cta .btn:hover {
+    background: darkred; /* Darker button on hover */
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .service-card, .car-item {
+        width: calc(100% - 40px); /* Full width on smaller screens */
+    }
+
+    .hero h1 {
+        font-size: 2em;
+    }
+
+    .hero p {
+        font-size: 1em;
+    }
+}
+.car-list p  {
+    color: black;
+}
+.car-list h3 {
+    color: black;
+}
+/* footer ki css */
+.containerf {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px; /* Reduced padding for a more compact look */
+    background-color: #222; /* Darker background for contrast */
+    color: white;
+    
+}
+
+
+.section {
+    background-color: #222;
+    flex: 1;
+    margin: 0 10px; /* Equal margin for better spacing */
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #222; /* Border for separation */
+    margin: 0;
+}
+
+
+h2 {
+    color: #ec2234;
+    margin-bottom: 10px; /* Added margin for spacing */
+}
+
+p {
+    margin: 10px 0; /* Standardize paragraph spacing */
+}
+ 
+ul {
+    list-style-type: none; /* Remove bullets */
+    padding: 0; /* Remove padding */
+}
+
+li {
+    margin: 5px 0; /* Space out list items */
+}
+
+input[type="email"],
+input[type="password"],
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+input[type="email"],
+input[type="password"] {
+    background-color: #fff;
+    color: black; /* Text color for inputs */
+}
+
+button {
+    background-color: #ec2234;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #d02a39; /* Slightly darker on hover */
+}
+
+/* Social media icons styling */
+.social-media-links {
+    
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-start; /* Align icons to the left */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.social-media-links a {
+    color: white;
+    margin-right: 15px;
+    font-size: 30px; /* Slightly smaller icons */
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+.social-media-links a:hover {
+    color: #ec2234;
+}
+
+/* Subscribe button styling */
+.subscribe-button {
+    background-color: #ec2234; /* Button color */
+    color: white; /* Text color */
+    padding: 10px; /* Padding */
+    border: none; /* No border */
+    border-radius: 4px; /* Rounded corners */
+    cursor: pointer; /* Pointer on hover */
+    margin-top: 20px; /* Space above the button */
+    width: 100%; /* Full width */
+    transition: background-color 0.3s; /* Transition effect */
+}
+
+.subscribe-button:hover {
+    background-color: #d02a39; /* Darker on hover */
+}
+
+/* Media query for responsiveness */
+@media (max-width: 800px) {
+    .containerf {
+        flex-direction: column;
+        align-items: center; /* Center align items */
+    }
+
+    .section {
+        width: 90%; /* Maintain full width on smaller screens */
+        margin: 10px 0; /* Margin only on top and bottom */
+    }
+}
+</style>
+<body>
+    
+    <script>
+    const hamburger = document.getElementById("hamburger");
+        const navLinks = document.querySelector(".nav-links");
+        
+        hamburger.addEventListener("click", () => {
+            navLinks.classList.toggle("nav-active");
+        });
+        </script>
+
+
+    <nav class="navbar">
+        <div class="navbar-brand">Luxury</div>
+        <!-- <div class="navbar-toggle" onclick="toggleNavbar()">☰</div> -->
+        <div class="navbar-links">
+            <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <div class="dropdown">
+                 <a href="catalogue.html" class="dropbtn">CATALOGUE</a>
+                <div class="dropdown-content">
+                    <a href="new-arrivals.html">NEW ARRIVALS</a>
+                    <a href="best-sellers.html">BEST SELLERS</a>
+                    <a href="#">SALE ITEMS</a>
+                </div>
+            </div>
+            <a href="dealer.html">DEALERS</a>
+            <a href="waranty.html">WARRANTY</a>
+            <a href="finance.html">FINANCE</a>
+            <a href="comparison.html">COMPARISON</a>
+            <a href="contact.html">CONTACT</a>
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </div>
+    </nav>
+    <main> 
+           <!-- NAV BAR KA CODE YAHA TK HY -->
+    
+    <div class="check" style="width: 100%; height: 600px;">
+        <div class="btn1">
+        <a href="#services" class="btn2">Explore Our Services</a>
+    </div>
+    </div>
+<section>
+    
+    <section class="featured-services">
+        <h1>OUR SERVICES</h1>
+        <div class="service-card">
+            <img src="images/services1.jpg" alt="Oil Change">
+            <h3>Oil Change</h3>
+            <p>Quick and reliable oil change services to keep your engine running smoothly.</p>
+        </div>
+        <div class="service-card">
+            <img src="images/services2.jpg" alt="Tire Rotation">
+            <h3>Tire Rotation</h3>
+            <p>Extend the life of your tires with our professional tire rotation services.</p>
+        </div>
+        <div class="service-card">
+            <img src="images/services3.webp" alt="Brake Service">
+            <h3>Brake Service</h3>
+            <p>Ensure your safety with our comprehensive brake service and inspections.</p>
+        </div>
+    </section>
+    <section class="featured-cars">
+        <h2>Featured Cars</h2>
+        <div class="car-list" >
+            <div class="car-item" style="width: 250px; height: 300px;">
+                <img src="images/featured1.jpg" alt="">
+                <h3>Honda Civic</h3>
+                <p>Starting at PKR:39,000,000</p>
+            </div>
+            <div class="car-item" style="width: 250px; height: 300px;">
+                <img src="images/featured2.jpg" alt="">
+                <h3>Suzuki Swift</h3>
+                <p>Starting at PKR:42,500,000</p>
+            </div>
+            <div class="car-item" style="width: 250px; height: 300px;">
+                <img src="images/featured3.jpeg" alt="">
+                <h3>Ford Raptor</h3>
+                <p>Starting at PKR:50,000,000</p>
+            </div>
+            <div class="car-item" style="width: 250px; height: 300px;">
+                <img src="images/featured4.webp" alt="">
+                <h3>Toyata Corolla</h3>
+                <p>Starting at PKR:47,000,000</p>
+            </div>
+            <div class="car-item" style="width: 250px; height: 300px;">
+                <img src="images/featured5.jpg" alt="">
+                <h3>Honda Accord</h3>
+                <p>Starting at PKR:56,000,000</p>
+            </div>
+            <div class="car-item" style="width: 250px; height: 300px;">
+                <img src="images/featured6.jpg" alt="">
+                <h3>Mercedes Benz</h3>
+                <p>Starting at PKR:43,000,000</p>
+            </div>
+            <div class="car-item" style="width: 250px; height: 300px;">
+                <img src="images/featured7.jpg" alt="">
+                <h3>BMW X7</h3>
+                <p>Starting at PKR:39,000,000</p>
+            </div>
+            <div class="car-item" style="width: 250px; height: 300px;">
+                <img src="images/featured8.jpg" alt="">
+                <h3>KIA K5</h3>
+                <p>Starting at PKR:37,000,000</p>
+            </div>
+            <div class="car-item" style="width: 250px; height: 300px;">
+                <img src="images/featured9.jpg" alt="">
+                <h3>KIA Sportage</h3>
+                <p>Starting at PKR:48,000,000</p>
+            </div>
+            <div class="car-item" style="width: 250px; height: 300px;">
+                <img src="images/featured10.jpg" alt="">
+                <h3>Lexus SUVs</h3>
+                <p>Starting at PKR:79,000,000</p>
+            </div>
+            <div class="car-item" style="width: 250px; height: 300px;">
+                <img src="images/featured11.jpg" alt="">
+                <h3>GMC Denali Truck</h3>
+                <p>Starting at PKR:82,000,000</p>
+            </div>
+            <div class="car-item" style="width: 250px; height: 300px;">
+                <img src="images/featured12.jpg" alt="">
+                <h3>Honda Pilot</h3>
+                <p>Starting at PKR:65,000,000</p>
+            </div>            
+        </div>
+        <!-- about us ka code -->
+        <div class="acontainer">
+            <h1>About Us</h1>
+    
+            <div class="asection">
+                <h2>Our Story</h2>
+                <p>
+                    Established in [1988], [Auto World] has grown from a small family-owned business to one of the largest and most trusted car dealerships in the region. From the beginning, our mission has been to provide our customers with exceptional service, a wide selection of quality vehicles, and a buying experience that is second to none. Over the years, we have earned the trust of thousands of happy customers by consistently delivering on our promises.
+                </p>
+            </div>
+    
+            <div class="image-section">
+                <img src="images/about1.avif" alt="Our Dealership History">
+            </div>
+    
+            <div class="asection">
+                <h2>Our Mission</h2>
+                <p>
+                    Our mission is simple: To help our customers find the perfect vehicle, whether new or pre-owned, that suits their needs and budget. We strive to offer competitive pricing, personalized service, and a no-pressure buying experience. Customer satisfaction is at the heart of everything we do.
+                </p>
+            </div>
+</section>
+<!-- footer ka code -->
+<footer class="containerf">
+    <div class="section login-section">
+        <h2>LOGIN</h2>
+        <form>
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Password" required>
+            <button type="submit">LOGIN</button>
+        </form>
+        <p>Need help accessing your account?</p>
+    </div>
+
+    <div class="section help-section">
+        <h2>SUPPORT</h2>
+        <ul>
+            <li>Customer Service</li>
+            <li>Feedback</li>
+            <li>Careers</li>
+            <li>Loyalty Program</li>
+            <li>Events</li>
+            <li>Contact Us</li>
+            <li>Technical Support</li>
+            <li>Help Center</li>
+            <li>User Guides</li>
+            <li>Terms of Service</li>
+        </ul>
+    </div>
+
+    <div class="section department-section">
+        <h2>DEPARTMENTS</h2>
+        <ul>
+            <li>Home</li>
+            <li>Services</li>
+            <li>Car Comparison</li>
+            <li>Warranty</li>
+            <li>Dealers</li>
+            <li>Finance</li>
+            <li>About Us</li>
+            <li>Catalogue</li>
+            <li>Schemes</li>
+            <li>New Arrival</li>
+        </ul>
+    </div>
+
+    <div class="section info-section">
+        <h2  style="color: #ec2234;">USEFUL LINKS</h2>
+        <p>Our support team is here to assist you with any questions.</p>
+        <p>For inquiries about offers or services, check our Help & Support section.</p>
+        <p>Stay connected with us on social media for updates on promotions.</p>
+        <p>Join our community today for exclusive deals!</p>
+
+        <!-- Social Media Links -->
+        <div class="social-media-links">
+            <a href="https://www.facebook.com/login" target="_blank" aria-label="Facebook" class="fab fa-facebook-f"></a>
+            <a href="https://www.instagram.com/accounts/login/" target="_blank" aria-label="Instagram" class="fab fa-instagram"></a>
+            <a href="https://twitter.com/login" target="_blank" aria-label="Twitter" class="fab fa-twitter"></a>
+            <a href="https://www.linkedin.com/login" target="_blank" aria-label="LinkedIn" class="fab fa-linkedin"></a>
+        </div>
+
+        
+        <button class="subscribe-button">Subscribe to Our Newsletter</button>
+    </div>
+</footer> 
+</body>
+</html>

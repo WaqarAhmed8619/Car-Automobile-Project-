@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> <!-- Font Awesome for icons -->
+
+</head>
+<style>
+    .navbar {
+    position: sticky; /* Makes the navbar sticky */
+    top: 0; /* Sticks to the top of the viewport */
+    z-index: 1000; /* Ensures it's above other content */
+}
+
+.navbar-links {
+    display: flex;
+    flex-wrap: wrap; /* Allows links to wrap on smaller screens */
+}
+
+@media (max-width: 768px) {
+    .navbar-links {
+        flex-direction: column; /* Stacks links vertically on small screens */
+        width: 100%; /* Full width */
+    }
+
+    .navbar-links a {
+        padding: 10px; /* Adjust padding for smaller screens */
+        text-align: center; /* Center text */
+    }
+
+    .search-container {
+        width: 100%; /* Full width for search container */
+        margin-top: 10px; /* Margin above */
+    }
+
+    .search-container input {
+        width: calc(100% - 50px); /* Adjust for button width */
+        margin-right: 5px; /* Space between input and button */
+    }
+    
+}
+
+    .navbar {
+        background-color: black;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        transition: background-color 0.5s;
+    }
+
+    .navbar:hover {
+        background-color: black;
+    }
+
+    .navbar-brand {
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .navbar-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar-links a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 15px;
+        position: relative;
+        overflow: hidden;
+        transition: color 0.4s;
+    }
+
+    .navbar-links a::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: red;
+        transition: width 0.4s, left 0.4s;
+    }
+
+    .navbar a:hover {
+        color: red;
+    }
+
+    .navbar-links a:hover::before {
+        width: 100%;
+        left: 0;
+    }
+
+    .dropdown {
+        position: relative;
+    }
+
+    .dropbtn {
+        color: white;
+        border: none;
+        cursor: pointer;
+        padding: 10px 15px;
+        position: relative;
+        overflow: hidden;
+        transition: background-color 0.4s;
+    }
+
+    .dropbtn:hover {
+        background-color: darkred;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: black;
+        min-width: 160px;
+        z-index: 1;
+        transition: opacity 0.3s ease;
+        opacity: 0;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+        opacity: 1;
+    }
+
+    .dropdown-content a {
+        color: white;
+        padding: 10px 15px;
+        text-decoration: none;
+        display: block;
+        transition: background-color 0.4s;
+    }
+
+    .dropdown-content a:hover {
+        background-color: darkred;
+    }
+
+    .search-container {
+        display: flex;
+        align-items: center;
+    }
+
+    .search-container input {
+        padding: 8px;
+        border: none;
+        border-radius: 5px 0 0 5px;
+        transition: border-color 0.3s;
+    }
+
+    .search-container input:focus {
+        outline: none;
+        border: 1px solid red;
+    }
+
+    .search-container button {
+        background-color: red;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 0 5px 5px 0;
+        cursor: pointer;
+        color: white;
+        transition: background-color 0.4s;
+    }
+
+    .search-container button:hover {
+        background-color: darkred;
+    }
+    /* footer ki shuru hy */
+    .containerf {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px; /* Reduced padding for a more compact look */
+    background-color: #222; /* Darker background for contrast */
+    color: white;
+    
+}
+
+
+.section {
+    background-color: #222;
+    flex: 1;
+    margin: 0 10px; /* Equal margin for better spacing */
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #222; /* Border for separation */
+    margin: 0;
+}
+
+
+h2 {
+    color: #ec2234;
+    margin-bottom: 10px; /* Added margin for spacing */
+}
+
+p {
+    margin: 10px 0; /* Standardize paragraph spacing */
+}
+ 
+ul {
+    list-style-type: none; /* Remove bullets */
+    padding: 0; /* Remove padding */
+}
+
+li {
+    margin: 5px 0; /* Space out list items */
+}
+
+input[type="email"],
+input[type="password"],
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+input[type="email"],
+input[type="password"] {
+    background-color: #fff;
+    color: black; /* Text color for inputs */
+}
+
+button {
+    background-color: #ec2234;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #d02a39; /* Slightly darker on hover */
+}
+
+/* Social media icons styling */
+.social-media-links {
+    
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-start; /* Align icons to the left */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.social-media-links a {
+    color: white;
+    margin-right: 15px;
+    font-size: 30px; /* Slightly smaller icons */
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+.social-media-links a:hover {
+    color: #ec2234;
+}
+
+/* Subscribe button styling */
+.subscribe-button {
+    background-color: #ec2234; /* Button color */
+    color: white; /* Text color */
+    padding: 10px; /* Padding */
+    border: none; /* No border */
+    border-radius: 4px; /* Rounded corners */
+    cursor: pointer; /* Pointer on hover */
+    margin-top: 20px; /* Space above the button */
+    width: 100%; /* Full width */
+    transition: background-color 0.3s; /* Transition effect */
+}
+
+.subscribe-button:hover {
+    background-color: #d02a39; /* Darker on hover */
+}
+
+/* Media query for responsiveness */
+@media (max-width: 800px) {
+    .containerf {
+        flex-direction: column;
+        align-items: center; /* Center align items */
+    }
+
+    .section {
+        width: 90%; /* Maintain full width on smaller screens */
+        margin: 10px 0; /* Margin only on top and bottom */
+    }
+}
+</style>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">Luxury</div>
+        <!-- <div class="navbar-toggle" onclick="toggleNavbar()">☰</div> -->
+        <div class="navbar-links">
+            <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <div class="dropdown">
+                 <a href="catalogue.html" class="dropbtn">CATALOGUE</a>
+                <div class="dropdown-content">
+                    <a href="new-arrivals.html">NEW ARRIVALS</a>
+                    <a href="best-sellers.html">BEST SELLERS</a>
+                    <a href="#">SALE ITEMS</a>
+                </div>
+            </div>
+            <a href="dealer.html">DEALERS</a>
+            <a href="waranty.html">WARRANTY</a>
+            <a href="finance.html">FINANCE</a>
+            <a href="comparison.html">COMPARISON</a>
+            <a href="contact.html">CONTACT</a>
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </div>
+    </nav>
+    <main> 
+           <!-- NAV BAR KA CODE YAHA TK HY -->
+    
+    <div class="check" style="width: 100%; height: 600px;">
+        <div class="btn1">
+        <a href="#services" class="btn2">Explore Our Services</a>
+    </div>
+    </div>
+<section>
+    <main class="container">
+        <section>
+            <h2>Discover Our Latest Models</h2>
+            <p>Explore the newest additions to our lineup. <br> Each car is designed with cutting-edge technology and comfort.</p>
+            <div class="grid">
+                <div class="card9">
+                    <img src="images/new1.avif" alt="">
+                    <h3>Toyota Fortuner</h3>
+                    <p>A perfect blend of style and performance.</p>
+                    <a href="#" class="btn9">View Details</a>
+                </div>
+                <div class="card9">
+                    <img src="images/new2.webp" alt="">
+                    <h3>Peugo 2008</h3>
+                    <p>Engineered for efficiency and excitement.</p>
+                    <a href="#" class="btn9">View Details</a>
+                </div>
+                <div class="card9">
+                    <img src="images/new3.webp" alt="">
+                    <h3>Toyota Crown</h3>
+                    <p>Luxury meets practicality in this stunning vehicle.</p>
+                    <a href="#" class="btn9">View Details</a>
+                </div>
+                <div class="card9">
+                    <img src="images/new4.jpg" alt="">
+                    <h3>Nissan Patrol</h3>
+                    <p>A perfect blend of style and performance.</p>
+                    <a href="#" class="btn9">View Details</a>
+                </div>
+                <div class="card9">
+                    <img src="images/new5.jpg" alt="">
+                    <h3>Changan Oshan X7</h3>
+                    <p>A perfect blend of style and performance.</p>
+                    <a href="#" class="btn9">View Details</a>
+                </div>
+                <div class="card9">
+                    <img src="images/new6.webp" alt="">
+                    <h3>Audi Etron SUV</h3>
+                    <p>A perfect blend of style and performance.</p>
+                    <a href="#" class="btn9">View Details</a>
+                </div>
+                <div class="card9">
+                    <img src="images/new7.webp" alt="">
+                    <h3>TOYOTA Prius</h3>
+                    <p>Luxury meets practicality in this stunning vehicle.</p>
+                    <a href="#" class="btn9">View Details</a>
+                </div>
+                <div class="card9">
+                    <img src="images/new8.jpg" alt="">
+                    <h3>Ford Raptor</h3>
+                    <p>A perfect blend of style and performance.</p>
+                    <a href="#" class="btn9">View Details</a>
+                </div>
+                <div class="card9">
+                    <img src="images/new9.avif" alt="">
+                    <h3>Mercedes Maybach S650</h3>
+                    <p>A perfect blend of style and performance.</p>
+                    <a href="#" class="btn9">View Details</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="containerf">
+        <div class="section login-section">
+            <h2>LOGIN</h2>
+            <form>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">LOGIN</button>
+            </form>
+            <p>Need help accessing your account?</p>
+        </div>
+    
+        <div class="section help-section">
+            <h2>SUPPORT</h2>
+            <ul>
+                <li>Customer Service</li>
+                <li>Feedback</li>
+                <li>Careers</li>
+                <li>Loyalty Program</li>
+                <li>Events</li>
+                <li>Contact Us</li>
+                <li>Technical Support</li>
+                <li>Help Center</li>
+                <li>User Guides</li>
+                <li>Terms of Service</li>
+            </ul>
+        </div>
+    
+        <div class="section department-section">
+            <h2>DEPARTMENTS</h2>
+            <ul>
+                <li>Home</li>
+                <li>Services</li>
+                <li>Car Comparison</li>
+                <li>Warranty</li>
+                <li>Dealers</li>
+                <li>Finance</li>
+                <li>About Us</li>
+                <li>Catalogue</li>
+                <li>Schemes</li>
+                <li>New Arrival</li>
+            </ul>
+        </div>
+    
+        <div class="section info-section">
+            <h2  style="color: #ec2234;">USEFUL LINKS</h2>
+            <p>Our support team is here to assist you with any questions.</p>
+            <p>For inquiries about offers or services, check our Help & Support section.</p>
+            <p>Stay connected with us on social media for updates on promotions.</p>
+            <p>Join our community today for exclusive deals!</p>
+    
+            <!-- Social Media Links -->
+            <div class="social-media-links">
+                <a href="https://www.facebook.com/login" target="_blank" aria-label="Facebook" class="fab fa-facebook-f"></a>
+                <a href="https://www.instagram.com/accounts/login/" target="_blank" aria-label="Instagram" class="fab fa-instagram"></a>
+                <a href="https://twitter.com/login" target="_blank" aria-label="Twitter" class="fab fa-twitter"></a>
+                <a href="https://www.linkedin.com/login" target="_blank" aria-label="LinkedIn" class="fab fa-linkedin"></a>
+            </div>
+    
+            
+            <button class="subscribe-button">Subscribe to Our Newsletter</button>
+        </div>
+    </footer>
+</body>
+</html>

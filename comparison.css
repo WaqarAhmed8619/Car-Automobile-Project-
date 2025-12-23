@@ -1,0 +1,474 @@
+/* header {
+    background-color:black;
+    color:#ec2234;
+    padding: 10px 20px;
+    position: sticky; /* Make the header sticky */
+    /* top: 0; Stick to the top of the viewport */
+    /* z-index: 1000; Ensure it stays above other content */
+/* } */ 
+
+.navbar {
+    position: sticky; /* Makes the navbar sticky */
+    top: 0; /* Sticks to the top of the viewport */
+    z-index: 1000; /* Ensures it's above other content */
+}
+
+.navbar-links {
+    display: flex;
+    flex-wrap: wrap; /* Allows links to wrap on smaller screens */
+}
+
+@media (max-width: 768px) {
+    .navbar-links {
+        flex-direction: column; /* Stacks links vertically on small screens */
+        width: 100%; /* Full width */
+    }
+
+    .navbar-links a {
+        padding: 10px; /* Adjust padding for smaller screens */
+        text-align: center; /* Center text */
+    }
+
+    .search-container {
+        width: 100%; /* Full width for search container */
+        margin-top: 10px; /* Margin above */
+    }
+
+    .search-container input {
+        width: calc(100% - 50px); /* Adjust for button width */
+        margin-right: 5px; /* Space between input and button */
+    }
+    
+}
+
+    .navbar {
+        background-color: black;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        transition: background-color 0.5s;
+    }
+
+    .navbar:hover {
+        background-color: black;
+    }
+
+    .navbar-brand {
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .navbar-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar-links a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 15px;
+        position: relative;
+        overflow: hidden;
+        transition: color 0.4s;
+    }
+
+    .navbar-links a::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: red;
+        transition: width 0.4s, left 0.4s;
+    }
+
+    .navbar a:hover {
+        color: red;
+    }
+
+    .navbar-links a:hover::before {
+        width: 100%;
+        left: 0;
+    }
+
+    .dropdown {
+        position: relative;
+    }
+
+    .dropbtn {
+        color: white;
+        border: none;
+        cursor: pointer;
+        padding: 10px 15px;
+        position: relative;
+        overflow: hidden;
+        transition: background-color 0.4s;
+    }
+
+    .dropbtn:hover {
+        background-color: darkred;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: black;
+        min-width: 160px;
+        z-index: 1;
+        transition: opacity 0.3s ease;
+        opacity: 0;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+        opacity: 1;
+    }
+
+    .dropdown-content a {
+        color: white;
+        padding: 10px 15px;
+        text-decoration: none;
+        display: block;
+        transition: background-color 0.4s;
+    }
+
+    .dropdown-content a:hover {
+        background-color: darkred;
+    }
+
+    .search-container {
+        display: flex;
+        align-items: center;
+    }
+
+    .search-container input {
+        padding: 8px;
+        border: none;
+        border-radius: 5px 0 0 5px;
+        transition: border-color 0.3s;
+    }
+
+    .search-container input:focus {
+        outline: none;
+        border: 1px solid red;
+    }
+
+    .search-container button {
+        background-color: red;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 0 5px 5px 0;
+        cursor: pointer;
+        color: white;
+        transition: background-color 0.4s;
+    }
+
+    .search-container button:hover {
+        background-color: darkred;
+    }
+
+/* /* nav bar ka code yaha tk hy */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0px;
+    background: color #f1f1f1;;
+}
+.heading{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-top:10px ;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.box {
+    background:wheat;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin: 10px;
+    padding: 10px;
+    flex: 1 1 calc(25% - 20px);
+    box-sizing: border-box;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s;
+    color: black;
+}
+
+.box:hover {
+    transform: scale(1.05);
+}
+
+.box img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    /* overflow:auto; */
+    background-color: rgba(0, 0, 0, 0.8);
+}
+.modal img {
+    margin: 8%;
+    width:550px ;  /* Ensure the image does not exceed the modal width */
+    /* height: fit-content;     Maintain aspect ratio */
+    height: 500px;
+    padding-bottom: 20px; /* Set a maximum height */
+}
+
+.modal-content {
+    /* background-color: #ffffff; */
+    margin: 1.5% auto;
+    padding: 0;
+    /* border: 1px solid #888; */
+    width: 98%;
+    width: 600px;
+    text-align: center;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+h2 {
+    margin: 10px 0 5px;
+}
+
+p {
+    margin: 5px 0;
+}
+
+@media (max-width: 768px) {
+    .box {
+        flex: 1 1 calc(50% - 20px);
+    }
+}
+
+@media (max-width: 480px) {
+    .box {
+        flex: 1 1 100%;
+    }
+}
+/* pagination ki css */
+/* .pagination{
+    text-align: center;
+}
+.pagination a{
+    color:black;
+    text-decoration: none;
+    padding: 10px 15px;
+    display:inline-block;
+}
+.pagination a.active{
+    background-color: #d02a39;
+    font-weight: bold;
+    border-radius: 5px;
+}
+.pagination a:hover:not(.active){
+    background-color: #ec2234;
+    border-radius: 5px;
+} */
+.pagination {
+    text-align: center; /* Center the pagination links */
+}
+
+.pagination a {
+    color:black; /* Link text color */
+    text-decoration: none; /* Remove underline */
+    padding: 10px 15px; /* Padding around the links */
+    display: inline-block; /* Allow padding and margin */
+    transition: background-color 0.3s ease; /* Smooth transition for hover */
+}
+
+.pagination a.active {
+    background-color: #d02a39; /* Background color for active link */
+    font-weight: bold; /* Bold font for active link */
+    border-radius: 5px; /* Rounded corners for active link */
+}
+
+.pagination a:hover:not(.active) {
+    background-color: #ec2234; /* Background color on hover */
+    border-radius: 5px; /* Rounded corners on hover */
+}
+
+/* Accessibility: Focus state for keyboard navigation */
+.pagination a:focus {
+    outline: 2px solid #ec2234; /* Outline for focus */
+    outline-offset: 2px; /* Space between outline and element */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .pagination {
+        display: flex; /* Use flexbox for layout */
+        flex-wrap: wrap; /* Allow items to wrap to the next line */
+        justify-content: center; /* Center items */
+    }
+
+    .pagination a {
+        padding: 8px 12px; /* Adjust padding for smaller screens */
+        margin: 5px; /* Add margin between links */
+    }
+}
+
+@media (max-width: 480px) {
+    .pagination a {
+        padding: 6px 10px; /* Further adjust padding for very small screens */
+        font-size: 14px; /* Reduce font size for better fit */
+    }
+}
+
+/* Disabled links */
+.pagination a.disabled {
+    color: grey; /* Text color for disabled links */
+    cursor: not-allowed; /* Show non-clickable cursor */
+    background-color: #f0f0f0; /* Light background for disabled links */
+}
+
+
+/* footer{} */
+.containerf {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px; /* Reduced padding for a more compact look */
+    background-color: #222; /* Darker background for contrast */
+    color: white;
+    
+}
+
+
+.section {
+    background-color: #222;
+    flex: 1;
+    margin: 0 10px; /* Equal margin for better spacing */
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #222; /* Border for separation */
+    margin: 0;
+}
+
+
+h2 {
+    color: #ec2234;
+    margin-bottom: 10px; /* Added margin for spacing */
+}
+
+p {
+    margin: 10px 0; /* Standardize paragraph spacing */
+}
+ 
+ul {
+    list-style-type: none; /* Remove bullets */
+    padding: 0; /* Remove padding */
+}
+
+li {
+    margin: 5px 0; /* Space out list items */
+}
+
+input[type="email"],
+input[type="password"],
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+input[type="email"],
+input[type="password"] {
+    background-color: #fff;
+    color: black; /* Text color for inputs */
+}
+
+button {
+    background-color: #ec2234;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #d02a39; /* Slightly darker on hover */
+}
+
+/* Social media icons styling */
+.social-media-links {
+    
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-start; /* Align icons to the left */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.social-media-links a {
+    color: white;
+    margin-right: 15px;
+    font-size: 30px; /* Slightly smaller icons */
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+.social-media-links a:hover {
+    color: #ec2234;
+}
+
+/* Subscribe button styling */
+.subscribe-button {
+    background-color: #ec2234; /* Button color */
+    color: white; /* Text color */
+    padding: 10px; /* Padding */
+    border: none; /* No border */
+    border-radius: 4px; /* Rounded corners */
+    cursor: pointer; /* Pointer on hover */
+    margin-top: 20px; /* Space above the button */
+    width: 100%; /* Full width */
+    transition: background-color 0.3s; /* Transition effect */
+}
+
+.subscribe-button:hover {
+    background-color: #d02a39; /* Darker on hover */
+}
+
+/* Media query for responsiveness */
+@media (max-width: 800px) {
+    .containerf {
+        flex-direction: column;
+        align-items: center; /* Center align items */
+    }
+
+    .section {
+        width: 90%; /* Maintain full width on smaller screens */
+        margin: 10px 0; /* Margin only on top and bottom */
+    }
+}

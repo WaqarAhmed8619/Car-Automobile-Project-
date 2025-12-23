@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Footer</title>
+<link rel="stylesheet" href="comparison.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">Luxury</div>
+        <!-- <div class="navbar-toggle" onclick="toggleNavbar()">☰</div> -->
+        <div class="navbar-links">
+            <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <div class="dropdown">
+                 <a href="catalogue.html" class="dropbtn">CATALOGUE</a>
+                <div class="dropdown-content">
+                    <a href="new-arrivals.html">NEW ARRIVALS</a>
+                    <a href="best-sellers.html">BEST SELLERS</a>
+                    <a href="#">SALE ITEMS</a>
+                </div>
+            </div>
+            <a href="dealer.html">DEALERS</a>
+            <a href="waranty.html">WARRANTY</a>
+            <a href="finance.html">FINANCE</a>
+            <a href="comparison.html">COMPARISON</a>
+            <a href="contact.html">CONTACT</a>
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </div>
+    </nav>
+
+    <!-- nav bar ka code yaha tk hy -->
+    <h1 class="heading">Car Comparison</h1>
+    <div class="container">
+        <div class="box" onclick="openModal('car1')">
+            <img src="images/2;1.png" alt="Car Model A">
+            <h4>Car Comparison: Lexus GX vs Land Rover Defender</h4>
+        </div>
+        <div class="box" onclick="openModal('car2')">
+            <img src="images/2;2.jpg" alt="Car Model B">
+            <h4>Car Comparison: Toyota Camry vs Hyundai Elantra</h4>
+        </div>
+        <div class="box" onclick="openModal('car3')">
+            <img src="images/2;3.jpg" alt="Car Model C">
+            <h4>Car Comparison: Toyota RAV4 vs Nissan X-Terra</h4>
+        </div>
+        <div class="box" onclick="openModal('car4')">
+            <img src="images/2;4.jpg" alt="Car Model D">
+            <h4>Car Comparison: Suzuki Swift vs Mitsubishi Mirage</h4>
+        </div>
+        <div class="box" onclick="openModal('car5')">
+            <img src="images/2;5.jpg" alt="Car Model E">
+            <h4>Car Comparison: Suzuki Swift vs Mitsubishi Mirage</h4>
+        </div>
+        <div class="box" onclick="openModal('car6')">
+            <img src="images/2;6.jpg" alt="Car Model F">
+            <h4>Car Comparison: Mercedes S-Class vs BMW 7 Series</h4>
+        </div>
+        <div class="box" onclick="openModal('car7')">
+            <img src="images/2;7.jpg" alt="Car Model G">
+            <h4>Car Comparison: Kia Sportage vs Honda HR-V</h4>
+        </div>
+        <div class="box" onclick="openModal('car8')">
+            <img src="images/2;8.png" alt="Car Model H">
+            <h4>Car Comparison: BMW X5 vs Audi Q7</h4>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title"></h2>
+            <img id="modal-image" src="images/pic1.png" alt="">
+            <p id="modal-engine"></p>
+            <p id="modal-horsepower"></p>
+            <p id="modal-efficiency"></p>
+        </div>
+    </div>
+    <!-- pagination ka code stART HO RAHA HY -->
+    <div class="pagination">
+        <a href="comparison.html"><<<.Previous</a>
+        <a href="comparison.html"  class="" >1</a>
+        <a href="comparison2.html" class="active" >2</a>
+        <a href="comparison3.html" class="" >3</a>
+        <a href="comparison4.html" class="" >4</a>
+        <a href="comparison3.html">Next>>></a>
+    </div>
+    <!-- <footer> start ho rahi hy yaha sy</footer> -->
+    <footer class="containerf">
+        <div class="section login-section">
+            <h2>LOGIN</h2>
+            <form>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">LOGIN</button>
+            </form>
+            <p>Need help accessing your account?</p>
+        </div>
+    
+        <div class="section help-section">
+            <h2>SUPPORT</h2>
+            <ul>
+                <li>Customer Service</li>
+                <li>Feedback</li>
+                <li>Careers</li>
+                <li>Loyalty Program</li>
+                <li>Events</li>
+                <li>Contact Us</li>
+                <li>Technical Support</li>
+                <li>Help Center</li>
+                <li>User Guides</li>
+                <li>Terms of Service</li>
+            </ul>
+        </div>
+    
+        <div class="section department-section">
+            <h2>DEPARTMENTS</h2>
+            <ul>
+                <li>Home</li>
+                <li>Services</li>
+                <li>Car Comparison</li>
+                <li>Warranty</li>
+                <li>Dealers</li>
+                <li>Finance</li>
+                <li>About Us</li>
+                <li>Catalogue</li>
+                <li>Schemes</li>
+                <li>New Arrival</li>
+            </ul>
+        </div>
+    
+        <div class="section info-section">
+            <h2  style="color: #ec2234;">USEFUL LINKS</h2>
+            <p>Our support team is here to assist you with any questions.</p>
+            <p>For inquiries about offers or services, check our Help & Support section.</p>
+            <p>Stay connected with us on social media for updates on promotions.</p>
+            <p>Join our community today for exclusive deals!</p>
+    
+            <!-- Social Media Links -->
+            <div class="social-media-links">
+                <a href="https://www.facebook.com/login" target="_blank" aria-label="Facebook" class="fab fa-facebook-f"></a>
+                <a href="https://www.instagram.com/accounts/login/" target="_blank" aria-label="Instagram" class="fab fa-instagram"></a>
+                <a href="https://twitter.com/login" target="_blank" aria-label="Twitter" class="fab fa-twitter"></a>
+                <a href="https://www.linkedin.com/login" target="_blank" aria-label="LinkedIn" class="fab fa-linkedin"></a>
+            </div>
+    
+            
+            <button class="subscribe-button">Subscribe to Our Newsletter</button>
+        </div>
+    </footer> 
+    <script src="comparison.js"></script>
+</body>
+</html>

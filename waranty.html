@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warranty Schemes | AutoWorld</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="js/scripts.js" defer></script>
+</head>
+<style>
+    /* body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color:white;
+    color: #fff;
+} */
+body{
+        margin: 0;
+    }
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    
+}
+
+.navbar {
+        background-color: black;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        transition: background-color 0.5s;
+    }
+
+    .navbar:hover {
+        background-color: black;
+    }
+
+    .navbar-brand {
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .navbar-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar-links a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 15px;
+        position: relative;
+        overflow: hidden;
+        transition: color 0.4s;
+    }
+
+    .navbar-links a::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: red;
+        transition: width 0.4s, left 0.4s;
+    }
+
+    .navbar a:hover {
+        color: red;
+    }
+
+    .navbar-links a:hover::before {
+        width: 100%;
+        left: 0;
+    }
+
+    .dropdown {
+        position: relative;
+    }
+
+    .dropbtn {
+        color: white;
+        border: none;
+        cursor: pointer;
+        padding: 10px 15px;
+        position: relative;
+        overflow: hidden;
+        transition: background-color 0.4s;
+    }
+
+    .dropbtn:hover {
+        background-color: darkred;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: black;
+        min-width: 160px;
+        z-index: 1;
+        transition: opacity 0.3s ease;
+        opacity: 0;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+        opacity: 1;
+    }
+
+    .dropdown-content a {
+        color: white;
+        padding: 10px 15px;
+        text-decoration: none;
+        display: block;
+        transition: background-color 0.4s;
+    }
+
+    .dropdown-content a:hover {
+        background-color: darkred;
+    }
+
+    .search-container {
+        display: flex;
+        align-items: center;
+    }
+
+    .search-container input {
+        padding: 8px;
+        border: none;
+        border-radius: 5px 0 0 5px;
+        transition: border-color 0.3s;
+    }
+
+    .search-container input:focus {
+        outline: none;
+        border: 1px solid red;
+    }
+
+    .search-container button {
+        background-color: red;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 0 5px 5px 0;
+        cursor: pointer;
+        color: white;
+        transition: background-color 0.4s;
+    }
+
+    .search-container button:hover {
+        background-color: darkred;
+    }
+
+/* nav ki css yaha tk hy */
+
+main {
+    padding: 20px;
+}
+
+h1 {
+    color:#ec2234; /* Main heading color */
+    text-align: center;
+}
+.container h2{
+    color: #d02a39;
+    text-align: center;
+}
+
+
+.warranty-scheme {
+    margin: 30px auto;
+    padding: 20px;
+    background-color:wheat;
+    border: 2px solid wheat; /* Red border */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.warranty-title {
+    cursor: pointer;
+    color: #ec2234; /* Heading color */
+}
+
+.warranty-details {
+    display: none; /* Hide by default */
+}
+
+.warranty-img {
+    max-width: 100%;
+    height: 350px;
+    border-radius: 5px;
+    margin: 10px 0;
+    padding-left: 240px;
+}
+
+.comparison {
+    margin: 30px auto;
+    padding: 20px;
+    background-color: wheat;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+ 
+#tb tr td{
+    color: #000;
+}
+#the tr th{
+    background-color: #ec2234;
+}
+
+.comparison table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.comparison th, .comparison td {
+    padding: 10px;
+    border: 1px solid #ff0000;
+}
+
+.comparison th {
+    background-color: #ff0000;
+    color: white;
+}
+
+@media (max-width: 768px) {
+        .navbar-links {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 10px;
+            display: none; /* Hide by default */
+        }
+
+        .navbar-links.active {
+            display: flex; /* Show when active */
+        }
+
+        .navbar-toggle {
+            display: block; /* Show toggle button */
+            cursor: pointer;
+            color: white;
+        }
+
+}
+
+@media (max-width: 768px) {
+    nav ul li {
+        display: block;
+        margin: 10px 0;
+    }
+
+    .warranty-scheme {
+        max-width: 90%;
+    }
+}
+/* footer ki css shuur hy yaha sy */
+.containerf {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px; /* Reduced padding for a more compact look */
+    background-color: #222; /* Darker background for contrast */
+    color: white;
+    
+}
+
+
+.section {
+    background-color: #222;
+    flex: 1;
+    margin: 0 10px; /* Equal margin for better spacing */
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #222; /* Border for separation */
+    margin: 0;
+}
+
+
+h2 {
+    color: #ec2234;
+    margin-bottom: 10px; /* Added margin for spacing */
+}
+
+p {
+    margin: 10px 0; /* Standardize paragraph spacing */
+}
+ 
+ul {
+    list-style-type: none; /* Remove bullets */
+    padding: 0; /* Remove padding */
+}
+
+li {
+    margin: 5px 0; /* Space out list items */
+}
+
+input[type="email"],
+input[type="password"],
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+input[type="email"],
+input[type="password"] {
+    background-color: #fff;
+    color: black; /* Text color for inputs */
+}
+
+button {
+    background-color: #ec2234;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #d02a39; /* Slightly darker on hover */
+}
+
+/* Social media icons styling */
+.social-media-links {
+    
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-start; /* Align icons to the left */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.social-media-links a {
+    color: white;
+    margin-right: 15px;
+    font-size: 30px; /* Slightly smaller icons */
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+.social-media-links a:hover {
+    color: #ec2234;
+}
+
+/* Subscribe button styling */
+.subscribe-button {
+    background-color: #ec2234; /* Button color */
+    color: white; /* Text color */
+    padding: 10px; /* Padding */
+    border: none; /* No border */
+    border-radius: 4px; /* Rounded corners */
+    cursor: pointer; /* Pointer on hover */
+    margin-top: 20px; /* Space above the button */
+    width: 100%; /* Full width */
+    transition: background-color 0.3s; /* Transition effect */
+}
+
+.subscribe-button:hover {
+    background-color: #d02a39; /* Darker on hover */
+}
+
+/* Media query for responsiveness */
+@media (max-width: 800px) {
+    .containerf {
+        flex-direction: column;
+        align-items: center; /* Center align items */
+    }
+
+    .section {
+        width: 90%; /* Maintain full width on smaller screens */
+        margin: 10px 0; /* Margin only on top and bottom */
+    }
+}
+
+
+</style>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">Luxury</div>
+        <!-- <div class="navbar-toggle" onclick="toggleNavbar()">☰</div> -->
+        <div class="navbar-links">
+            <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <div class="dropdown">
+                 <a href="catalogue.html" class="dropbtn">CATALOGUE</a>
+                <div class="dropdown-content">
+                    <a href="new-arrivals.html">NEW ARRIVALS</a>
+                    <a href="best-sellers.html">BEST SELLERS</a>
+                    <a href="#">SALE ITEMS</a>
+                </div>
+            </div>
+            <a href="dealer.html">DEALERS</a>
+            <a href="waranty.html">WARRANTY</a>
+            <a href="finance.html">FINANCE</a>
+            <a href="comparison.html">COMPARISON</a>
+            <a href="contact.html">CONTACT</a>
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </div>
+    </nav>
+<main>
+        <div class="container">
+            <h1>Warranty Schemes</h1>
+            
+            <section class="warranty-scheme">
+                <h2 onclick="toggleDetails('honda-details')" class="warranty-title">
+                    <i class="fas fa-shield-alt"></i> Honda Warranty
+                </h2>
+                <div id="honda-details" class="warranty-details">
+                    <img src="images/featured1.jpg" alt="Honda Warranty" class="warranty-img">
+                   <!-- 1. Finance Offers: Low-interest rates or zero-down payment options for purchasing a new car. -->
+                   <p>
+                    <h1>BASIC WARRENTY</h1>
+                    <br>
+                    Coverage: 3 years or 36,000 miles (whichever comes first).
+                    <br>
+                    Percentage: Covers 100% of parts and labor for covered repairs.
+                    <br>
+                    Fee Process: No fees if the warranty is valid; costs may apply after expiration.
+                    Powertrain Warranty
+                    <br>
+                    Coverage: 5 years or 60,000 miles.
+                    <br>
+                    Percentage: Covers 100% of parts and labor related to the engine, transmission, and drivetrain.
+                    <br>
+                    Fee Process: Similar to the basic warranty; costs incurred after the warranty period.
+                    <br>
+                    <h1>Extended Warranty (Honda Care) </h1>
+                    <br>
+                    Coverage: Options for up to 8 years or 120,000 miles.
+                    Percentage: Varies based on the plan; typically covers 100% of parts and labor.
+                    <br>
+                    Fee Process: Upfront payment based on the chosen plan and vehicle. Can often be financed.
+                    <br>
+                    <h1>Roadside Assistance</h1>
+                    Coverage: Typically included for the duration of the basic warranty.
+                    <br>
+                    Percentage: Full coverage for services like towing, fuel delivery, etc.
+                    <br>
+                    Fee Process: No fee for service calls under warranty; charges may apply outside of warranty.
+                    
+                   </p>
+                   <h1>Loyalty Programs </h1>
+                   Benefits: Discounts or enhanced warranty coverage for returning customers.
+                   <br>
+                   Program Specifics: Varies by region and dealership.
+                    <h1>Special Promotions </h1>
+                   Limited-Time Offers: Occasionally, Honda may run promotions that enhance warranty coverage for new purchases or leases.
+                </div>
+            </section>
+
+            <section class="warranty-scheme">
+                <h2 onclick="toggleDetails('suzuki-details')" class="warranty-title">
+                    <i class="fas fa-shield-alt"></i> Suzuki Warranty
+                </h2>
+                <div id="suzuki-details" class="warranty-details">
+                    <img src="images/catalogue10.jpg" alt="Suzuki Warranty" class="warranty-img">
+                    <p><h1>BASIC WARRENTY</h1>
+                        <br>
+                        Coverage: 3 years or 36,000 miles (whichever comes first).
+                        <br>
+                        Percentage: Covers 100% of parts and labor for covered repairs.
+                        <br>
+                        Fee Process: No fees if the warranty is valid; costs may apply after expiration.
+                        Powertrain Warranty
+                        <br>
+                        Coverage: 5 years or 60,000 miles.
+                        <br>
+                        Percentage: Covers 100% of parts and labor related to the engine, transmission, and drivetrain.
+                        <br>
+                        Fee Process: Similar to the basic warranty; costs incurred after the warranty period.
+                        <br>
+                        <h1>Extended Warranty (Honda Care) </h1>
+                        <br>
+                        Coverage: Options for up to 8 years or 120,000 miles.
+                        Percentage: Varies based on the plan; typically covers 100% of parts and labor.
+                        <br>
+                        Fee Process: Upfront payment based on the chosen plan and vehicle. Can often be financed.
+                        <br>
+                        <h1>Roadside Assistance</h1>
+                        Coverage: Typically included for the duration of the basic warranty.
+                        <br>
+                        Percentage: Full coverage for services like towing, fuel delivery, etc.
+                        <br>
+                        Fee Process: No fee for service calls under warranty; charges may apply outside of warranty.
+                        
+                       </p>
+                </div>
+            </section>
+
+            <section class="warranty-scheme">
+                <h2 onclick="toggleDetails('ford-details')" class="warranty-title">
+                    <i class="fas fa-shield-alt"></i> Ford Warranty
+                </h2>
+                <div id="ford-details" class="warranty-details">
+                    <img src="images/catalogue7.jpg" alt="Ford Warranty" class="warranty-img">
+                    <p><h1>BASIC WARRENTY</h1>
+                        <br>
+                        Coverage: 3 years or 36,000 miles (whichever comes first).
+                        <br>
+                        Percentage: Covers 100% of parts and labor for covered repairs.
+                        <br>
+                        Fee Process: No fees if the warranty is valid; costs may apply after expiration.
+                        Powertrain Warranty
+                        <br>
+                        Coverage: 5 years or 60,000 miles.
+                        <br>
+                        Percentage: Covers 100% of parts and labor related to the engine, transmission, and drivetrain.
+                        <br>
+                        Fee Process: Similar to the basic warranty; costs incurred after the warranty period.
+                        <br>
+                        <h1>Extended Warranty (Honda Care) </h1>
+                        <br>
+                        Coverage: Options for up to 8 years or 120,000 miles.
+                        Percentage: Varies based on the plan; typically covers 100% of parts and labor.
+                        <br>
+                        Fee Process: Upfront payment based on the chosen plan and vehicle. Can often be financed.
+                        <br>
+                        <h1>Roadside Assistance</h1>
+                        Coverage: Typically included for the duration of the basic warranty.
+                        <br>
+                        Percentage: Full coverage for services like towing, fuel delivery, etc.
+                        <br>
+                        Fee Process: No fee for service calls under warranty; charges may apply outside of warranty.
+                        
+                       </p>
+                </div>
+            </section>
+
+            <section class="warranty-scheme">
+                <h2 onclick="toggleDetails('toyota-details')" class="warranty-title">
+                    <i class="fas fa-shield-alt"></i> Toyota Warranty
+                </h2>
+                <div id="toyota-details" class="warranty-details">
+                    <img src="images/new1.avif" alt="Toyota Warranty" class="warranty-img">
+                    <h1>BASIC WARRENTY</h1>
+                    <br>
+                    Coverage: 3 years or 36,000 miles (whichever comes first).
+                    <br>
+                    Percentage: Covers 100% of parts and labor for covered repairs.
+                    <br>
+                    Fee Process: No fees if the warranty is valid; costs may apply after expiration.
+                    Powertrain Warranty
+                    <br>
+                    Coverage: 5 years or 60,000 miles.
+                    <br>
+                    Percentage: Covers 100% of parts and labor related to the engine, transmission, and drivetrain.
+                    <br>
+                    Fee Process: Similar to the basic warranty; costs incurred after the warranty period.
+                    <br>
+                    <h1>Extended Warranty (Honda Care) </h1>
+                    <br>
+                    Coverage: Options for up to 8 years or 120,000 miles.
+                    Percentage: Varies based on the plan; typically covers 100% of parts and labor.
+                    <br>
+                    Fee Process: Upfront payment based on the chosen plan and vehicle. Can often be financed.
+                    <br>
+                    <h1>Roadside Assistance</h1>
+                    Coverage: Typically included for the duration of the basic warranty.
+                    <br>
+                    Percentage: Full coverage for services like towing, fuel delivery, etc.
+                    <br>
+                    Fee Process: No fee for service calls under warranty; charges may apply outside of warranty.
+                    
+                   </p>
+                </div>
+            </section>
+            
+            <section class="warranty-scheme">
+                <h2 onclick="toggleDetails('kia-details')" class="warranty-title">
+                    <i class="fas fa-shield-alt"></i> kia Warranty
+                </h2>
+                <div id="kia-details" class="warranty-details">
+                    <img src="images/catalogue9.jpg" alt="kia Warranty" class="warranty-img">
+                    <h1>BASIC WARRENTY</h1>
+                    <br>
+                    Coverage: 3 years or 36,000 miles (whichever comes first).
+                    <br>
+                    Percentage: Covers 100% of parts and labor for covered repairs.
+                    <br>
+                    Fee Process: No fees if the warranty is valid; costs may apply after expiration.
+                    Powertrain Warranty
+                    <br>
+                    Coverage: 5 years or 60,000 miles.
+                    <br>
+                    Percentage: Covers 100% of parts and labor related to the engine, transmission, and drivetrain.
+                    <br>
+                    Fee Process: Similar to the basic warranty; costs incurred after the warranty period.
+                    <br>
+                    <h1>Extended Warranty (Honda Care) </h1>
+                    <br>
+                    Coverage: Options for up to 8 years or 120,000 miles.
+                    Percentage: Varies based on the plan; typically covers 100% of parts and labor.
+                    <br>
+                    Fee Process: Upfront payment based on the chosen plan and vehicle. Can often be financed.
+                    <br>
+                    <h1>Roadside Assistance</h1>
+                    Coverage: Typically included for the duration of the basic warranty.
+                    <br>
+                    Percentage: Full coverage for services like towing, fuel delivery, etc.
+                    <br>
+                    Fee Process: No fee for service calls under warranty; charges may apply outside of warranty.
+                    
+                   </p>
+                </div>
+            </section>
+
+            
+            <section class="comparison">
+                <h2>Warranty Comparison</h2>
+                <table>
+                    <thead id="the">
+                        <tr>
+                            <th>Brand</th>
+                            <th>Duration</th>
+                            <th>Coverage</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tb">
+                        <tr>
+                            <td>Honda</td>
+                            <td>3 years / 36,000 miles</td>
+                            <td>Powertrain, electrical</td>
+                        </tr>
+                        <tr>
+                            <td>Suzuki</td>
+                            <td>5 years / 60,000 miles</td>
+                            <td>Comprehensive</td>
+                        </tr>
+                        <tr>
+                            <td>Ford</td>
+                            <td>3 years / 36,000 miles</td>
+                            <td>Bumper-to-bumper</td>
+                        </tr>
+                        <tr>
+                            <td>Toyota</td>
+                            <td>3 years / 36,000 miles</td>
+                            <td>Engine, transmission</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+    <!-- footer ka code hy yaha sy -->
+    <footer class="containerf">
+        <div class="section login-section">
+            <h2>LOGIN</h2>
+            <form>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">LOGIN</button>
+            </form>
+            <p>Need help accessing your account?</p>
+        </div>
+    
+        <div class="section help-section">
+            <h2>SUPPORT</h2>
+            <ul>
+                <li>Customer Service</li>
+                <li>Feedback</li>
+                <li>Careers</li>
+                <li>Loyalty Program</li>
+                <li>Events</li>
+                <li>Contact Us</li>
+                <li>Technical Support</li>
+                <li>Help Center</li>
+                <li>User Guides</li>
+                <li>Terms of Service</li>
+            </ul>
+        </div>
+    
+        <div class="section department-section">
+            <h2>DEPARTMENTS</h2>
+            <ul>
+                <li>Home</li>
+                <li>Services</li>
+                <li>Car Comparison</li>
+                <li>Warranty</li>
+                <li>Dealers</li>
+                <li>Finance</li>
+                <li>About Us</li>
+                <li>Catalogue</li>
+                <li>Schemes</li>
+                <li>New Arrival</li>
+            </ul>
+        </div>
+    
+        <div class="section info-section">
+            <h2  style="color: #ec2234;">USEFUL LINKS</h2>
+            <p>Our support team is here to assist you with any questions.</p>
+            <p>For inquiries about offers or services, check our Help & Support section.</p>
+            <p>Stay connected with us on social media for updates on promotions.</p>
+            <p>Join our community today for exclusive deals!</p>
+    
+            <!-- Social Media Links -->
+            <div class="social-media-links">
+                <a href="https://www.facebook.com/login" target="_blank" aria-label="Facebook" class="fab fa-facebook-f"></a>
+                <a href="https://www.instagram.com/accounts/login/" target="_blank" aria-label="Instagram" class="fab fa-instagram"></a>
+                <a href="https://twitter.com/login" target="_blank" aria-label="Twitter" class="fab fa-twitter"></a>
+                <a href="https://www.linkedin.com/login" target="_blank" aria-label="LinkedIn" class="fab fa-linkedin"></a>
+            </div>
+    
+            
+            <button class="subscribe-button">Subscribe to Our Newsletter</button>
+        </div>
+    </footer> 
+
+    
+</body>
+<script>
+    function toggleDetails(id) {
+    const details = document.getElementById(id);
+    if (details.style.display === "none" || details.style.display === "") {
+        details.style.display = "block";
+    } else {
+        details.style.display = "none";
+    }
+}
+
+</script>
+</html>
